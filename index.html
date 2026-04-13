@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANISHA SAIKIA | Astronomy Calendar 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-100: #f5f5f5;
+            --gray-300: #d4d4d4;
+            --gray-500: #737373;
+            --gray-700: #404040;
+            --blue-accent: #3b82f6;
+            --blue-glow: rgba(59, 130, 246, 0.3);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-700);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gray-500);
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .menu-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            gap: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-btn span {
+            width: 5px;
+            height: 5px;
+            background: var(--white);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover span {
+            background: var(--blue-accent);
+            box-shadow: 0 0 10px var(--blue-glow);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 1001;
+            padding: 6rem 3rem;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 1px solid var(--gray-700);
+        }
+
+        .dropdown-menu.active {
+            right: 0;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .close-menu:hover {
+            color: var(--blue-accent);
+            transform: rotate(90deg);
+        }
+
+        .menu-links {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .menu-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .menu-links a::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--blue-accent);
+            transition: width 0.3s ease;
+        }
+
+        .menu-links a:hover {
+            color: var(--blue-accent);
+            padding-left: 20px;
+        }
+
+        .menu-links a:hover::before {
+            width: 15px;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 160px 120px, rgba(255,255,255,0.7), transparent),
+                radial-gradient(1px 1px at 230px 80px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(2px 2px at 300px 150px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(1px 1px at 350px 50px, rgba(255,255,255,0.9), transparent),
+                radial-gradient(2px 2px at 400px 200px, rgba(255,255,255,0.7), transparent);
+            background-repeat: repeat;
+            background-size: 400px 250px;
+            animation: twinkle 5s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        .mars-container {
+            position: absolute;
+            left: -10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60vw;
+            height: 60vw;
+            max-width: 800px;
+            max-height: 800px;
+            z-index: 1;
+        }
+
+        .mars {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: url('https://kimi-web-img.moonshot.cn/img/science.nasa.gov/17ea6294649e5364c54a9d5a181426bd13b06a82.jpg') center/cover no-repeat;
+            box-shadow: 
+                inset -50px -50px 100px rgba(0,0,0,0.9),
+                0 0 100px rgba(139, 69, 19, 0.4),
+                0 0 200px rgba(255, 100, 50, 0.1);
+            animation: float 20s ease-in-out infinite, marsGlow 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        .mars::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            right: -10%;
+            bottom: -10%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,100,50,0.1) 0%, transparent 50%);
+            filter: blur(40px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.02); }
+        }
+
+        @keyframes marsGlow {
+            0%, 100% { box-shadow: inset -50px -50px 100px rgba(0,0,0,0.9), 0 0 100px rgba(139, 69, 19, 0.4), 0 0 200px rgba(255, 100, 50, 0.1); }
+            50% { box-shadow: inset -50px -50px 100px rgba(0,0,0,0.9), 0 0 120px rgba(139, 69, 19, 0.5), 0 0 250px rgba(255, 100, 50, 0.15); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            margin-left: auto;
+            margin-right: 5%;
+            max-width: 600px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero-title span {
+            display: block;
+            color: var(--gray-300);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            margin-bottom: 2.5rem;
+            max-width: 400px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.7s;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border: 1px solid var(--white);
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.9s;
+        }
+
+        .hero-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .hero-btn:hover {
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+        }
+
+        .hero-btn:hover::before {
+            left: 0;
+        }
+
+        .hero-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 3rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--gray-700);
+            color: var(--gray-500);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Top Events Section */
+        .top-events {
+            background: linear-gradient(to bottom, var(--black), #0a0a0a);
+        }
+
+        .top-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .top-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--gray-700);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .top-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blue-accent), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .top-card:hover {
+            border-color: var(--gray-500);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .top-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .top-card-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--gray-700);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            line-height: 1;
+        }
+
+        .top-card-date {
+            color: var(--blue-accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        .top-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .top-card-desc {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .top-card-visibility {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.4rem 0.8rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            font-size: 0.75rem;
+            color: var(--blue-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Calendar Section */
+        .calendar-section {
+            background: var(--black);
+        }
+
+        .filter-panel {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--gray-700);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select {
+            background: transparent;
+            border: 1px solid var(--gray-700);
+            color: var(--white);
+            padding: 0.6rem 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .filter-select:hover {
+            border-color: var(--gray-500);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--blue-accent);
+        }
+
+        .filter-select option {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--gray-700);
+            color: var(--white);
+            padding: 0.6rem 1rem 0.6rem 2.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.9rem;
+            opacity: 0.5;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .month-card {
+            background: rgba(255,255,255,0.01);
+            border: 1px solid var(--gray-700);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .month-card:hover {
+            border-color: var(--gray-500);
+            box-shadow: 0 0 30px rgba(255,255,255,0.03);
+        }
+
+        .month-header {
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--gray-700);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .month-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .month-year {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .event-list {
+            padding: 1rem;
+        }
+
+        .event-item {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .event-item:last-child {
+            border-bottom: none;
+        }
+
+        .event-item:hover {
+            background: rgba(255,255,255,0.02);
+            padding-left: 1.5rem;
+        }
+
+        .event-date {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: var(--blue-accent);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+
+        .event-desc {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.7rem;
+            color: var(--gray-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .event-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .event-type::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blue-accent);
+        }
+
+        .event-type.meteor::before { background: #f59e0b; }
+        .event-type.eclipse::before { background: #ef4444; }
+        .event-type.moon::before { background: #e5e7eb; }
+        .event-type.planet::before { background: #3b82f6; }
+
+        /* Gallery Section */
+        .gallery-section {
+            background: #050505;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--gray-700);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-title {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-img {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+            box-shadow: 0 0 60px rgba(0,0,0,0.8);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--blue-accent);
+            transform: rotate(90deg);
+        }
+
+        .modal-caption {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--gray-300);
+            font-size: 1rem;
+        }
+
+        /* Guide Section */
+        .guide-section {
+            background: var(--black);
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .guide-card {
+            padding: 2.5rem;
+            border: 1px solid var(--gray-700);
+            background: rgba(255,255,255,0.01);
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover {
+            border-color: var(--blue-accent);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
+        }
+
+        .guide-icon {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--gray-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .guide-card:hover .guide-icon {
+            border-color: var(--blue-accent);
+            color: var(--blue-accent);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .guide-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .guide-text {
+            color: var(--gray-500);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .guide-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .guide-list li {
+            padding: 0.5rem 0;
+            color: var(--gray-300);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .guide-list li::before {
+            content: '→';
+            color: var(--blue-accent);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 3rem;
+            text-align: center;
+            border-top: 1px solid var(--gray-700);
+            background: var(--black);
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .dropdown-menu {
+                width: 100%;
+                right: -100%;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-content {
+                margin: 0 auto;
+                text-align: center;
+                padding: 1.5rem;
+            }
+
+            .mars-container {
+                width: 80vw;
+                height: 80vw;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0.6;
+            }
+
+            .filter-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="logo">ANISHA SAIKIA</div>
+        <div class="menu-btn" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Dropdown Menu -->
+    <div class="menu-overlay" onclick="toggleMenu()"></div>
+    <div class="dropdown-menu" id="dropdownMenu">
+        <div class="close-menu" onclick="toggleMenu()">×</div>
+        <div class="menu-links">
+            <a href="#home" onclick="toggleMenu()">Home</a>
+            <a href="#top-events" onclick="toggleMenu()">Top Events</a>
+            <a href="#calendar" onclick="toggleMenu()">Calendar</a>
+            <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+            <a href="#guide" onclick="toggleMenu()">Guide</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="stars"></div>
+            <div class="mars-container">
+                <div class="mars"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                EXPLORE THE RED PLANET
+                <span>THE FUTURE OF HUMANITY</span>
+            </h1>
+            <p class="hero-subtitle">A new era of space exploration begins with Mars. Discover the celestial wonders of 2026 with our comprehensive astronomy calendar.</p>
+            <a href="#calendar" class="hero-btn">
+                EXPLORE →
+            </a>
+        </div>
+    </section>
+
+    <!-- Top 10 Events Section -->
+    <section class="top-events" id="top-events">
+        <div class="section-header fade-in">
+            <span class="section-tag">Highlights</span>
+            <h2 class="section-title">Top 10 Must Watch Events</h2>
+            <p class="section-subtitle">The most spectacular celestial phenomena of 2026 you cannot miss</p>
+        </div>
+        <div class="top-grid" id="topEventsGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar-section" id="calendar">
+        <div class="section-header fade-in">
+            <span class="section-tag">Schedule</span>
+            <h2 class="section-title">Astronomy Calendar 2026</h2>
+            <p class="section-subtitle">Complete monthly guide to meteor showers, eclipses, and planetary events</p>
+        </div>
+
+        <div class="filter-panel fade-in">
+            <div class="filter-group">
+                <select class="filter-select" id="monthFilter" onchange="filterEvents()">
+                    <option value="all">All Months</option>
+                    <option value="jan">January</option>
+                    <option value="feb">February</option>
+                    <option value="mar">March</option>
+                    <option value="apr">April</option>
+                    <option value="may">May</option>
+                    <option value="jun">June</option>
+                    <option value="jul">July</option>
+                    <option value="aug">August</option>
+                    <option value="sep">September</option>
+                    <option value="oct">October</option>
+                    <option value="nov">November</option>
+                    <option value="dec">December</option>
+                </select>
+                <select class="filter-select" id="typeFilter" onchange="filterEvents()">
+                    <option value="all">All Events</option>
+                    <option value="meteor">Meteor Showers</option>
+                    <option value="eclipse">Eclipses</option>
+                    <option value="moon">Moon Phases</option>
+                    <option value="planet">Planetary</option>
+                </select>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search events..." onkeyup="filterEvents()">
+            </div>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header fade-in">
+            <span class="section-tag">Visual Journey</span>
+            <h2 class="section-title">Cosmic Gallery</h2>
+            <p class="section-subtitle">Stunning imagery from across the universe</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-close" onclick="closeModal()">×</div>
+            <img class="modal-img" id="modalImg" src="" alt="">
+            <p class="modal-caption" id="modalCaption"></p>
+        </div>
+    </div>
+
+    <!-- Guide Section -->
+    <section class="guide-section" id="guide">
+        <div class="section-header fade-in">
+            <span class="section-tag">Resources</span>
+            <h2 class="section-title">Astronomy Guide</h2>
+            <p class="section-subtitle">Essential tips for stargazing enthusiasts</p>
+        </div>
+        <div class="guide-grid fade-in">
+            <div class="guide-card">
+                <div class="guide-icon">🔭</div>
+                <h3 class="guide-title">Beginner's Guide</h3>
+                <p class="guide-text">Start your astronomy journey with these fundamental tips for observing the night sky.</p>
+                <ul class="guide-list">
+                    <li>Find a dark location away from city lights</li>
+                    <li>Allow 20 minutes for eyes to adapt to darkness</li>
+                    <li>Use red flashlight to preserve night vision</li>
+                    <li>Start with binoculars before telescopes</li>
+                    <li>Use star charts or mobile apps for navigation</li>
+                </ul>
+            </div>
+            <div class="guide-card">
+                <div class="guide-icon">🌙</div>
+                <h3 class="guide-title">Best Stargazing in India</h3>
+                <p class="guide-text">Top locations across India for optimal astronomical observations.</p>
+                <ul class="guide-list">
+                    <li>Ladakh - Highest clarity and minimal light pollution</li>
+                    <li>Rann of Kutch - Vast dark skies in Gujarat</li>
+                    <li>Coorg - Western Ghats with clear southern skies</li>
+                    <li>Spiti Valley - High altitude Himalayan views</li>
+                    <li>Jaisalmer - Desert skies with zero humidity</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">ANISHA SAIKIA</div>
+        <p class="footer-text">Created by ANISHA SAIKIA © 2026 | Exploring the Universe, One Event at a Time</p>
+    </footer>
+
+    <script>
+        // Data
+        const topEvents = [
+            {
+                rank: "01",
+                date: "August 12, 2026",
+                title: "Total Solar Eclipse",
+                desc: "The path of totality runs through Greenland, Iceland, and Spain. A partial eclipse will be visible across Europe, North/West Africa, and much of North America.",
+                visibility: "Global",
+                type: "eclipse"
+            },
+            {
+                rank: "02",
+                date: "March 3, 2026",
+                title: "Total Lunar Eclipse",
+                desc: "The only eclipse visible in India in 2026. The Moon will turn deep red (Blood Moon) during totality lasting approximately 58 minutes.",
+                visibility: "India",
+                type: "eclipse"
+            },
+            {
+                rank: "03",
+                date: "August 12-13, 2026",
+                title: "Perseids Meteor Shower",
+                desc: "The best annual meteor shower with up to 100 meteors per hour. New Moon conditions provide excellent dark skies for viewing.",
+                visibility: "Global",
+                type: "meteor"
+            },
+            {
+                rank: "04",
+                date: "December 13-14, 2026",
+                title: "Geminids Meteor Shower",
+                desc: "The king of meteor showers producing up to 120 multicolored meteors per hour. Waxing crescent moon won't interfere with viewing.",
+                visibility: "Global",
+                type: "meteor"
+            },
+            {
+                rank: "05",
+                date: "January 10, 2026",
+                title: "Jupiter at Opposition",
+                desc: "Jupiter will be at its closest approach to Earth, fully illuminated by the Sun. Best time to view and photograph the gas giant.",
+                visibility: "Global",
+                type: "planet"
+            },
+            {
+                rank: "06",
+                date: "June 8-9, 2026",
+                title: "Venus-Jupiter Conjunction",
+                desc: "The two brightest planets will appear only a finger's width apart in the evening sky. Visible without telescopes.",
+                visibility: "Global",
+                type: "planet"
+            },
+            {
+                rank: "07",
+                date: "February 28, 2026",
+                title: "Planetary Alignment",
+                desc: "Six planets align: Mercury, Venus, Neptune, Saturn, Uranus, and Jupiter visible in the evening sky simultaneously.",
+                visibility: "Global",
+                type: "planet"
+            },
+            {
+                rank: "08",
+                date: "August 28, 2026",
+                title: "Partial Lunar Eclipse",
+                desc: "Almost total lunar eclipse visible from North America, South America, Europe, and parts of Africa.",
+                visibility: "Global",
+                type: "eclipse"
+            },
+            {
+                rank: "09",
+                date: "January 3, 2026",
+                title: "Supermoon",
+                desc: "First of three supermoons in 2026. The Moon will appear 7% larger and brighter than average full moon.",
+                visibility: "Global",
+                type: "moon"
+            },
+            {
+                rank: "10",
+                date: "October 4, 2026",
+                title: "Saturn at Opposition",
+                desc: "The ringed planet at its brightest and closest approach. Best opportunity to observe Saturn's rings through telescopes.",
+                visibility: "Global",
+                type: "planet"
+            }
+        ];
+
+        const calendarData = {
+            jan: [
+                { date: "Jan 3", name: "Supermoon", desc: "First supermoon of 2026, Moon appears larger and brighter", type: "moon", visibility: "Global" },
+                { date: "Jan 3-4", name: "Quadrantids Meteor Shower", desc: "Up to 40 meteors per hour at peak. Full moon may obscure fainter meteors", type: "meteor", visibility: "Global" },
+                { date: "Jan 10", name: "Jupiter at Opposition", desc: "Best time to view Jupiter, visible all night long", type: "planet", visibility: "Global" },
+                { date: "Jan 18", name: "New Moon", desc: "Best time to observe faint deep sky objects", type: "moon", visibility: "Global" }
+            ],
+            feb: [
+                { date: "Feb 1", name: "Full Moon", desc: "February Full Moon (Hunger Moon)", type: "moon", visibility: "Global" },
+                { date: "Feb 17", name: "Annular Solar Eclipse", desc: "Ring of Fire visible in Antarctica, southern Africa, and Argentina. Not visible in India", type: "eclipse", visibility: "Antarctica" },
+                { date: "Feb 17", name: "New Moon", desc: "Dark skies for deep sky observation", type: "moon", visibility: "Global" },
+                { date: "Feb 28", name: "Planetary Alignment", desc: "Six planets visible: Mercury, Venus, Neptune, Saturn, Uranus, Jupiter", type: "planet", visibility: "Global" }
+            ],
+            mar: [
+                { date: "Mar 3", name: "Total Lunar Eclipse", desc: "Blood Moon visible in India. Totality lasts ~58 minutes. Last total lunar eclipse until 2029", type: "eclipse", visibility: "India" },
+                { date: "Mar 3", name: "Full Moon", desc: "March Full Moon (Crow Moon)", type: "moon", visibility: "Global" },
+                { date: "Mar 19", name: "New Moon", desc: "Optimal conditions for galaxy photography", type: "moon", visibility: "Global" },
+                { date: "Mar 20", name: "March Equinox", desc: "Spring begins in Northern Hemisphere", type: "moon", visibility: "Global" }
+            ],
+            apr: [
+                { date: "Apr 2", name: "Full Moon", desc: "April Full Moon (Egg Moon)", type: "moon", visibility: "Global" },
+                { date: "Apr 17", name: "New Moon", desc: "Dark sky window for astrophotography", type: "moon", visibility: "Global" },
+                { date: "Apr 22-23", name: "Lyrids Meteor Shower", desc: "Up to 18 meteors per hour. Moderate shower from comet Thatcher debris", type: "meteor", visibility: "Global" }
+            ],
+            may: [
+                { date: "May 1", name: "Full Moon", desc: "May Full Moon (Flower Moon)", type: "moon", visibility: "Global" },
+                { date: "May 6-7", name: "Eta Aquarids Meteor Shower", desc: "Up to 60 meteors per hour. Best viewed from Southern Hemisphere", type: "meteor", visibility: "Global" },
+                { date: "May 16", name: "New Moon", desc: "Best time for Milky Way photography", type: "moon", visibility: "Global" },
+                { date: "May 31", name: "Full Moon", desc: "Blue Moon - second full moon of the month", type: "moon", visibility: "Global" }
+            ],
+            jun: [
+                { date: "Jun 8-9", name: "Venus-Jupiter Conjunction", desc: "Two brightest planets appear extremely close in evening sky", type: "planet", visibility: "Global" },
+                { date: "Jun 15", name: "New Moon", desc: "Dark skies for summer observations", type: "moon", visibility: "Global" },
+                { date: "Jun 21", name: "June Solstice", desc: "Summer solstice in Northern Hemisphere - longest day", type: "moon", visibility: "Global" },
+                { date: "Jun 29", name: "Full Moon", desc: "June Full Moon (Strawberry Moon)", type: "moon", visibility: "Global" }
+            ],
+            jul: [
+                { date: "Jul 6", name: "Earth at Aphelion", desc: "Earth at farthest point from Sun (94.5 million miles)", type: "planet", visibility: "Global" },
+                { date: "Jul 14", name: "New Moon", desc: "Dark sky period for summer Milky Way", type: "moon", visibility: "Global" },
+                { date: "Jul 29", name: "Full Moon", desc: "July Full Moon (Thunder Moon)", type: "moon", visibility: "Global" },
+                { date: "Jul 30-31", name: "Delta Aquariids Meteor Shower", desc: "Up to 25 meteors per hour. Best from Southern Hemisphere", type: "meteor", visibility: "Global" }
+            ],
+            aug: [
+                { date: "Aug 12", name: "Total Solar Eclipse", desc: "Path through Greenland, Iceland, Spain. Partial visible across Europe and Africa", type: "eclipse", visibility: "Europe" },
+                { date: "Aug 12-13", name: "Perseids Meteor Shower", desc: "Best meteor shower of the year. Up to 100 meteors per hour with dark skies", type: "meteor", visibility: "Global" },
+                { date: "Aug 12", name: "New Moon", desc: "Perfect conditions for Perseids viewing", type: "moon", visibility: "Global" },
+                { date: "Aug 15", name: "Venus at Greatest Elongation", desc: "Best evening view of Venus, 47.9° from Sun", type: "planet", visibility: "Global" },
+                { date: "Aug 28", name: "Partial Lunar Eclipse", desc: "Almost total eclipse visible from Americas and Europe", type: "eclipse", visibility: "Global" },
+                { date: "Aug 28", name: "Full Moon", desc: "August Full Moon (Sturgeon Moon)", type: "moon", visibility: "Global" }
+            ],
+            sep: [
+                { date: "Sep 11", name: "New Moon", desc: "Dark skies for galaxy season", type: "moon", visibility: "Global" },
+                { date: "Sep 23", name: "September Equinox", desc: "Fall begins in Northern Hemisphere", type: "moon", visibility: "Global" },
+                { date: "Sep 25", name: "Neptune at Opposition", desc: "Best time to view Neptune, visible all night", type: "planet", visibility: "Global" },
+                { date: "Sep 26", name: "Full Moon", desc: "September Full Moon (Harvest Moon)", type: "moon", visibility: "Global" }
+            ],
+            oct: [
+                { date: "Oct 4", name: "Saturn at Opposition", desc: "Ringed planet at brightest and closest approach", type: "planet", visibility: "Global" },
+                { date: "Oct 7", name: "Draconids Meteor Shower", desc: "Variable shower, occasionally produces storms", type: "meteor", visibility: "Global" },
+                { date: "Oct 10", name: "New Moon", desc: "Dark sky window", type: "moon", visibility: "Global" },
+                { date: "Oct 21-22", name: "Orionids Meteor Shower", desc: "Up to 20 meteors per hour from Halley's Comet debris", type: "meteor", visibility: "Global" },
+                { date: "Oct 26", name: "Full Moon", desc: "October Full Moon (Hunter's Moon)", type: "moon", visibility: "Global" }
+            ],
+            nov: [
+                { date: "Nov 9", name: "New Moon", desc: "Optimal deep sky conditions", type: "moon", visibility: "Global" },
+                { date: "Nov 17-18", name: "Leonids Meteor Shower", desc: "Up to 15 meteors per hour. Known for periodic storms", type: "meteor", visibility: "Global" },
+                { date: "Nov 24", name: "Supermoon", desc: "Second supermoon of 2026 (Beaver Moon)", type: "moon", visibility: "Global" },
+                { date: "Nov 25", name: "Uranus at Opposition", desc: "Best time to view Uranus through telescopes", type: "planet", visibility: "Global" }
+            ],
+            dec: [
+                { date: "Dec 9", name: "New Moon", desc: "Dark skies for winter observations", type: "moon", visibility: "Global" },
+                { date: "Dec 13-14", name: "Geminids Meteor Shower", desc: "King of meteor showers. Up to 120 meteors per hour", type: "meteor", visibility: "Global" },
+                { date: "Dec 21", name: "December Solstice", desc: "Winter solstice in Northern Hemisphere - shortest day", type: "moon", visibility: "Global" },
+                { date: "Dec 21-22", name: "Ursids Meteor Shower", desc: "Up to 10 meteors per hour from Ursa Minor", type: "meteor", visibility: "Global" },
+                { date: "Dec 24", name: "Supermoon", desc: "Christmas Eve Supermoon. Third supermoon of 2026", type: "moon", visibility: "Global" }
+            ]
+        };
+
+        const galleryImages = [
+            { src: "https://kimi-web-img.moonshot.cn/img/as2.ftcdn.net/5bd0cfe523d725a2451c5e8e6f6bbd01605af478.jpg", title: "Deep Space Nebula" },
+            { src: "https://kimi-web-img.moonshot.cn/img/science.nasa.gov/f877b7d37d99e5b73afed1d4cd1940c7a9b37cac.webp", title: "Andromeda Galaxy M31" },
+            { src: "https://kimi-web-img.moonshot.cn/img/cdn.esahubble.org/b75cfda1c9ddd79380f2bed1efe53725237c3fae.jpg", title: "Pillars of Creation" },
+            { src: "https://kimi-web-img.moonshot.cn/img/cdn.esahubble.org/b2ad039e008c8c30f1a5902b73f2375ecd969b5a.jpg", title: "Andromeda Wide Field" },
+            { src: "https://kimi-web-img.moonshot.cn/img/static01.nyt.com/e3e9ffef506694b6a0dd0b86badb77ab7ff02fff.jpg", title: "Jupiter Planet" },
+            { src: "https://kimi-web-img.moonshot.cn/img/cdn.mos.cms.futurecdn.net/8234fa03d080825eb51b2c679422ebf21bb31578.jpg", title: "Saturn and Rings" }
+        ];
+
+        // Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('dropdownMenu');
+            const overlay = document.querySelector('.menu-overlay');
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Render Top Events
+        function renderTopEvents() {
+            const grid = document.getElementById('topEventsGrid');
+            grid.innerHTML = topEvents.map(event => `
+                <div class="top-card fade-in" onclick="scrollToCalendar('${event.type}')">
+                    <span class="top-card-number">${event.rank}</span>
+                    <div class="top-card-date">${event.date}</div>
+                    <h3 class="top-card-title">${event.title}</h3>
+                    <p class="top-card-desc">${event.desc}</p>
+                    <span class="top-card-visibility">${event.visibility === 'India' ? '🇮🇳 ' : '🌍 '} ${event.visibility}</span>
+                </div>
+            `).join('');
+        }
+
+        // Render Calendar
+        function renderCalendar(filterMonth = 'all', filterType = 'all', searchTerm = '') {
+            const grid = document.getElementById('calendarGrid');
+            grid.innerHTML = '';
+            
+            const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            months.forEach((month, idx) => {
+                if (filterMonth !== 'all' && filterMonth !== month) return;
+                
+                const events = calendarData[month].filter(event => {
+                    const matchesType = filterType === 'all' || event.type === filterType;
+                    const matchesSearch = searchTerm === '' || 
+                        event.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                        event.desc.toLowerCase().includes(searchTerm.toLowerCase());
+                    return matchesType && matchesSearch;
+                });
+                
+                if (events.length === 0) return;
+                
+                const card = document.createElement('div');
+                card.className = 'month-card fade-in';
+                card.innerHTML = `
+                    <div class="month-header">
+                        <div>
+                            <div class="month-name">${monthNames[idx]}</div>
+                            <div class="month-year">2026</div>
+                        </div>
+                    </div>
+                    <div class="event-list">
+                        ${events.map(event => `
+                            <div class="event-item">
+                                <span class="event-date">${event.date}</span>
+                                <div class="event-name">${event.name}</div>
+                                <div class="event-desc">${event.desc}</div>
+                                <div class="event-meta">
+                                    <span class="event-type ${event.type}">${event.type}</span>
+                                    <span>${event.visibility}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            
+            // Re-trigger fade in animation
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    el.classList.add('visible');
+                });
+            }, 100);
+        }
+
+        // Filter Events
+        function filterEvents() {
+            const month = document.getElementById('monthFilter').value;
+            const type = document.getElementById('typeFilter').value;
+            const search = document.getElementById('searchInput').value;
+            renderCalendar(month, type, search);
+        }
+
+        // Scroll to Calendar with filter
+        function scrollToCalendar(type) {
+            document.getElementById('typeFilter').value = type;
+            filterEvents();
+            document.getElementById('calendar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Render Gallery
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = galleryImages.map((img, idx) => `
+                <div class="gallery-item fade-in" onclick="openModal('${img.src}', '${img.title}')">
+                    <img src="${img.src}" alt="${img.title}" loading="lazy">
+                    <div class="gallery-overlay">
+                        <div class="gallery-title">${img.title}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal Functions
+        function openModal(src, caption) {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImg');
+            const cap = document.getElementById('modalCaption');
+            img.src = src;
+            cap.textContent = caption;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTopEvents();
+            renderCalendar();
+            renderGallery();
+            
+            // Observe fade-in elements
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Close modal on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
